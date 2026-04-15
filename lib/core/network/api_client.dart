@@ -2,35 +2,30 @@ import 'package:dio/dio.dart';
 import '../constants/app_constants.dart';
 
 class ApiClient {
-  static final ApiClient _instance = ApiClient._internal();
+  ApiClient._();
+  static final ApiClient instance = ApiClient._();
 
-  factory ApiClient() => _instance;
-
-  ApiClient._internal() {
-    _dio = Dio(
-      BaseOptions(
-        baseUrl: AppConstants.apiBaseUrl,
-        connectTimeout: const Duration(seconds: 30),
-        receiveTimeout: const Duration(seconds: 30),
-        sendTimeout: const Duration(seconds: 30),
-      ),
-    );
-
-    _dio.interceptors.add(
+  late final Dio dio = Dio(
+    BaseOptions(
+      baseUrl: AppConstants.apiBaseUrl,
+      connectTimeout: const Duration(seconds: 30),
+      receiveTimeout: const Duration(seconds: 30),
+      headers: {'Content-Type': 'application/json'},
+    ),
+  )..interceptors.add(
       InterceptorsWrapper(
-        onRequest: (options, handler) {
-          options.headers['Content-Type'] = 'application/json';
-          handler.next(options);
+        onError: (error, handler) {
+          // Propaga el error con el mensaje del body si existe
+          handler.next(error);
         },
       ),
     );
-  }
-
-  late final Dio _dio;
-
-  Dio get dio => _dio;
 
   void setAuthToken(String token) {
-    _dio.options.headers['Authorization'] = 'Bearer $token';
+    dio.options.headers['Authorization'] = 'Bearer $token';
+  }
+
+  void clearAuthToken() {
+    dio.options.headers.remove('Authorization');
   }
 }
