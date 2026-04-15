@@ -8,14 +8,14 @@ class AuthUser {
   final String name;
   final String email;
   final String role;
-  final int empresaId;
+  final int companyId;
 
   const AuthUser({
     required this.id,
     required this.name,
     required this.email,
     required this.role,
-    required this.empresaId,
+    required this.companyId,
   });
 
   factory AuthUser.fromMap(Map<String, dynamic> map) => AuthUser(
@@ -23,7 +23,7 @@ class AuthUser {
         name: map['name'] as String,
         email: map['email'] as String,
         role: map['role'] as String,
-        empresaId: map['empresaId'] as int,
+        companyId: map['companyId'] as int,
       );
 }
 
@@ -43,11 +43,11 @@ class AuthNotifier extends Notifier<AuthUser?> {
     final name = prefs.getString('user_name');
     final email = prefs.getString('user_email');
     final role = prefs.getString('user_role');
-    final empresaId = prefs.getInt('user_empresa_id');
+    final companyId = prefs.getInt('user_company_id');
 
-    if (token != null && id != null && name != null && email != null && role != null && empresaId != null) {
+    if (token != null && id != null && name != null && email != null && role != null && companyId != null) {
       ApiClient.instance.setAuthToken(token);
-      state = AuthUser(id: id, name: name, email: email, role: role, empresaId: empresaId);
+      state = AuthUser(id: id, name: name, email: email, role: role, companyId: companyId);
     }
   }
 
@@ -63,7 +63,7 @@ class AuthNotifier extends Notifier<AuthUser?> {
     await prefs.setString('user_name', user.name);
     await prefs.setString('user_email', user.email);
     await prefs.setString('user_role', user.role);
-    await prefs.setInt('user_empresa_id', user.empresaId);
+    await prefs.setInt('user_company_id', user.companyId);
 
     ApiClient.instance.setAuthToken(token);
     state = user;
@@ -78,7 +78,7 @@ class AuthNotifier extends Notifier<AuthUser?> {
       prefs.remove('user_name'),
       prefs.remove('user_email'),
       prefs.remove('user_role'),
-      prefs.remove('user_empresa_id'),
+      prefs.remove('user_company_id'),
     ]);
     ApiClient.instance.clearAuthToken();
     state = null;
