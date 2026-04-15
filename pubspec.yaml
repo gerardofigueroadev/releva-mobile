@@ -1,0 +1,36 @@
+name: releva_mobile
+description: App móvil para levantamiento de viviendas - Releva
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Estado
+  flutter_riverpod: ^2.4.0
+  riverpod_annotation: ^2.3.0
+  # Base de datos local
+  sqflite: ^2.3.0
+  path: ^1.8.3
+  # HTTP
+  dio: ^5.4.0
+  # Navegación
+  go_router: ^13.0.0
+  # Utils
+  shared_preferences: ^2.2.2
+  connectivity_plus: ^5.0.2
+  image_picker: ^1.0.7
+  geolocator: ^11.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  build_runner: ^2.4.8
+  riverpod_generator: ^2.3.9
+
+flutter:
+  uses-material-design: true
